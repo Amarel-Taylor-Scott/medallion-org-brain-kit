@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "teleion-org-brain",
+  "version": "1.0.1",
+  "description": "Free Remote OAuth 2.1 MCP Org Brain for Grok Bot, Grok Build (Cursor), Claude Code, Codex, and Muse. Shared workspace files, revision-locked company rules, and draft safety gates.",
+  "homepage": "https://teleionlabs.com/",
+  "signupUrl": "https://app.teleionlabs.com/start",
+  "iconUrl": "https://app.teleionlabs.com/assets/teleion-org-brain-512.png",
+  "license": "MIT",
+  "skills": "./skills",
+  "mcpServers": {
+    "teleion-org-brain": {
+      "url": "https://app.teleionlabs.com/mcp/v1",
+      "transport": "streamable-http",
+      "auth": {
+        "type": "oauth2",
+        "authorization_server": "https://app.teleionlabs.com/.well-known/oauth-authorization-server",
+        "protected_resource": "https://app.teleionlabs.com/.well-known/oauth-protected-resource",
+        "scopes": [
+          "records:read",
+          "records:draft",
+          "context:read",
+          "context:share"
+        ]
+      }
+    },
+    "teleion-public-reference": {
+      "url": "https://app.teleionlabs.com/mcp",
+      "transport": "streamable-http"
+    }
+  }
+}

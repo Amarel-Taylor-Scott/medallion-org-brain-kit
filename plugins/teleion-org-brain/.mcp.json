@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "teleion-org-brain": {
+      "url": "https://app.teleionlabs.com/mcp/v1",
+      "transport": "streamable-http",
+      "auth": {
+        "type": "oauth2",
+        "authorization_server": "https://app.teleionlabs.com/.well-known/oauth-authorization-server",
+        "protected_resource": "https://app.teleionlabs.com/.well-known/oauth-protected-resource",
+        "scopes": [
+          "records:read",
+          "records:draft",
+          "context:read",
+          "context:share"
+        ]
+      }
+    }
+  }
+}
