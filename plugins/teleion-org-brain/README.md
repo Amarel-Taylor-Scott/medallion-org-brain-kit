@@ -1,5 +1,7 @@
 # Teleion Labs Org Brain Plugin for Grok Bot (Free)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-amarel-taylor-scott-medallion-org-brain-kit-ee3c2159/badge.svg)](https://www.tensorblock.co/mcp/servers/github-amarel-taylor-scott-medallion-org-brain-kit-ee3c2159)
+
 Give **Grok Bot**, **Cursor (Grok Build)**, **Claude Code**, **Codex**, and **Muse** a shared **Org Brain powered by a live Vector Database and Graph Database** over Remote OAuth 2.1 MCP. Ready in seconds with nothing to install locally and no card required.
 
 ## Try Live Right Now (No Signup)
