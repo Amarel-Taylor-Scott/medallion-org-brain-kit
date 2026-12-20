@@ -13,6 +13,18 @@ python3 -m org_brain_kit.cli --docs-dir examples/demo_docs --sqlite-out /tmp/med
 python3 -m unittest discover -s tests -v
 ```
 
+## Live Hosted Sandbox & Architecture
+
+Explore the hosted multi-agent org-brain environment and reference architecture behind this kit:
+
+```text
+Markdown & Postmortems -> Secret/PII Scrubber -> Bronze/Silver SQLite FTS5 -> Gold Knowledge Atoms -> Monte Carlo Growth Bands
+```
+
+- **Launch Live Sandbox:** [app.teleionlabs.com](https://app.teleionlabs.com) - interactive hosted workspace for testing org-brain retrieval, typed knowledge distillation, and agent workflows.
+- **Platform Architecture & Docs:** [teleionlabs.com](https://teleionlabs.com) - overview of the managed Teleion multi-agent knowledge and orchestration stack.
+- **Public Benchmarks & Portfolio:** [benchmarks.teleionlabs.com/portfolio/](https://benchmarks.teleionlabs.com/portfolio/) - reproducible evaluation results, system metrics, and engineering portfolio.
+
 ---
 
 ## Ecosystem & Related Work
