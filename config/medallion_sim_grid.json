@@ -1,0 +1,42 @@
+{
+  "schema_id": "teleion.oss.medallion_org_brain_grid.v1",
+  "atom_types": {
+    "prompt_and_template": [
+      "prompt",
+      "template",
+      "playbook",
+      "hook"
+    ],
+    "lesson_and_anti_regression": [
+      "fix",
+      "bug",
+      "root cause",
+      "guardrail",
+      "never "
+    ],
+    "monetization_and_funnel": [
+      "revenue",
+      "pricing",
+      "saas",
+      "funnel",
+      "mrr"
+    ],
+    "architecture_and_engine": [
+      "architecture",
+      "medallion",
+      "graph",
+      "queue"
+    ]
+  },
+  "simulation": {
+    "seed": 20261219,
+    "trials": 500,
+    "horizon_months": 12,
+    "regime_tri": [
+      0.35,
+      0.75,
+      1.4
+    ],
+    "monthly_cost_usd": 700
+  }
+}
