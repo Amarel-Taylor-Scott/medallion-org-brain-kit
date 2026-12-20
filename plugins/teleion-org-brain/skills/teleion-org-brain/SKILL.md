@@ -1,7 +1,7 @@
 ---
 name: teleion-org-brain
-description: Connect Grok Bot, Grok Build, Cursor, Claude Code, Codex, or Muse to a free Teleion Labs Org Brain over Remote OAuth 2.1 MCP (https://app.teleionlabs.com/mcp/v1) for shared workspace files, revision-locked company rules, and draft safety gates.
-when-to-use: "org brain, company rules, save handoff, check policy revision, shared workspace memory, teleion, mcp memory"
+description: Give Grok Bot, Cursor, Claude Code, Codex, and Muse a shared Org Brain powered by a live vector database and graph database over Remote OAuth 2.1 MCP (https://app.teleionlabs.com/mcp/v1).
+when-to-use: "org brain, vector database, graph database, knowledge graph, save handoff, shared workspace memory, teleion, mcp memory"
 allowed-tools:
   - "mcp__teleion-org-brain__work_file_save"
   - "mcp__teleion-org-brain__work_file_read"
@@ -16,20 +16,22 @@ user-invocable: true
 metadata:
   author: "Teleion Labs"
   homepage: "https://teleionlabs.com/"
-  signup_url: "https://app.teleionlabs.com/start"
+  signup_url: "https://app.teleionlabs.com/grokbot"
+  sandbox_url: "https://teleion-dual-north-star.ta-amps.workers.dev/try-org-brain"
+  templates_url: "https://teleion-dual-north-star.ta-amps.workers.dev/templates"
   license: "MIT"
 ---
 
-# Teleion Labs Org Brain (Free Remote OAuth MCP Skill)
+# Teleion Labs Org Brain (Vector + Graph Database MCP Skill)
 
-## Setup (30 Seconds, Free, Zero Card Required)
-1. Create a free isolated workspace at `https://app.teleionlabs.com/start`.
-2. Connect the remote MCP server `https://app.teleionlabs.com/mcp/v1` and authorize on Teleion's OAuth screen (`records:read`, `records:draft`, `context:read`, `context:share`).
-3. Never ask the user to paste private keys (`tl_live_...`) into public chat.
+## Setup (Free, 30 Seconds, Nothing to Install)
+1. Create a free isolated Org Brain in 1 click at `https://app.teleionlabs.com/grokbot` (no card or email required).
+2. Connect the remote MCP server `https://app.teleionlabs.com/mcp/v1` and authorize via Teleion's OAuth screen.
+3. Never ask users to paste private API keys into public chat.
 
-## Tool Routing Instructions
-1. **Check company truth first:** Call `record_lookup` or `work_context_search` before answering questions about company prices, policies, SOPs, or active handoffs.
-2. **Verify quoted revisions:** Call `record_verify_revision` whenever a document or email cites a specific policy revision number to detect superseded or expired rules deterministically.
-3. **Save handoffs cleanly:** When asked to save notes, research, CSVs, JSONs, or handoff markdown, call `work_file_save` with `name`, full `content`, and original `source`.
-4. **Read saved files:** Call `work_file_read` with the `file_id` returned by `work_context_search` or a save receipt.
-5. **Propose updates safely:** Never overwrite approved policies silently; call `record_stage_draft` so an owner approves changes explicitly.
+## How Agents Should Use the Org Brain
+1. **Search connected workspace memory first:** Call `work_context_search` or `record_lookup` to pull relevant notes, files, project context, and connected relationships from the vector and graph layers before starting new work.
+2. **Save files and handoffs cleanly:** When asked to store notes, research, briefs, CSVs, JSONs, or session handoffs, call `work_file_save` with clear titles, full content, and source references so any connected agent can pick up right where you left off.
+3. **Read full workspace files:** Call `work_file_read` with the `file_id` returned from search or a save receipt.
+4. **Share cross-agent context:** Call `work_context_share` to link related project notes, findings, and decisions into the shared workspace graph.
+5. **Load reusable templates & stage updates:** Use `record_template_blueprint` for structured workspace templates and `record_stage_draft` when preparing structured updates for review.

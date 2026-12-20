@@ -1,22 +1,36 @@
 # Teleion Labs Org Brain Plugin for Grok Bot (Free)
 
-Connect **Grok Bot** (plus Muse, Claude Code, Codex, or Cursor) to a free **Teleion Labs Org Brain** over Remote OAuth 2.1 MCP in 30 seconds, with zero card required.
+Give **Grok Bot**, **Cursor (Grok Build)**, **Claude Code**, **Codex**, and **Muse** a shared **Org Brain powered by a live Vector Database and Graph Database** over Remote OAuth 2.1 MCP. Ready in seconds with nothing to install locally and no card required.
 
-## Quick Start (Free, Zero Local Install)
-1. **Create your free workspace:** Visit [app.teleionlabs.com/start](https://app.teleionlabs.com/start) and enter your name and email.
-2. **Connect Grok Bot in 1 click:** Click **Open Grok Bot** on the ready screen, or paste the remote MCP endpoint `https://app.teleionlabs.com/mcp/v1` into Grok Bot's MCP settings and authorize via Teleion's OAuth screen.
-3. **Install the Skill (Optional):** Copy `SKILL.md` into your Grok Bot / agent skills folder so your bot automatically knows when to save handoffs (`work_file_save`), search shared notes (`work_context_search`), and verify company rules (`record_lookup`, `record_verify_revision`).
+## Try Live Right Now (No Signup)
+- **Interactive Vector + Graph Sandbox:** [Try Org Brain Live](https://teleion-dual-north-star.ta-amps.workers.dev/try-org-brain) (`2,508` live graph nodes and `2,763` typed edges, `0` LLM tokens per retrieval)
+- **5 Free Cloneable Starter Templates:** [Org Brain Starter Packs](https://teleion-dual-north-star.ta-amps.workers.dev/templates) (JSON graph seeds + Markdown playbooks for Agency Ops, Creator Studios, Solo SaaS Builders, Storefronts, and Service Desks)
+
+## Quick Start (Free, 30 Seconds)
+1. **Create your free Org Brain in 1 click:** Visit [app.teleionlabs.com/grokbot](https://app.teleionlabs.com/grokbot), enter a workspace name, and click **Create workspace** (no card or email required).
+2. **Connect Remote MCP:** Add `https://app.teleionlabs.com/mcp/v1` in Grok Bot, Cursor, Claude Code, or Codex and sign in via Teleion's OAuth screen.
+3. **Or wire locally in 1 command:**
+   ```bash
+   curl -fsSL https://teleion-dual-north-star.ta-amps.workers.dev/install.sh | bash -s -- --dry-run
+   ```
+
+## Why Vector + Graph Memory
+- **Semantic Vector Search:** Find exact answers across team files, notes, docs, research, and workflows without stuffing everything into one prompt.
+- **Knowledge Graph Relationships:** Follow how projects, assets, handoffs, and workflows connect across your entire organization so no session starts from scratch.
+- **Shared Across Every Agent:** Connect Grok Bot, Cursor, Claude Code, Codex, and your whole team to one live workspace.
 
 ## Included Files
-- `SKILL.md`: Drop-in instruction skill for Grok Bot, Claude Code, Codex, and Cursor.
-- `mcp.json`: Standard MCP client configuration for `https://app.teleionlabs.com/mcp/v1` (OAuth 2.1 Streamable HTTP) and `https://app.teleionlabs.com/mcp` (public reference).
-- `grokbot-plugin.json`: Machine-readable manifest listing all `9` verified workspace tools and OAuth discovery endpoints.
+- `.mcp.json`: Standard Streamable HTTP MCP config for `https://app.teleionlabs.com/mcp/v1`.
+- `plugin.json`: Plugin manifest (`v1.0.2`) referencing live OAuth 2.1 discovery and MCP endpoints.
+- `skills/teleion-org-brain/SKILL.md`: Drop-in instruction skill for Grok Bot, Cursor, Claude Code, Codex, and Muse.
 - `verify_teleion_grokbot.py`: Zero-dependency Python verifier (`python3 verify_teleion_grokbot.py`).
 
-## Verified Live Endpoints
+## Live Endpoints
 - Homepage: `https://teleionlabs.com/`
-- Free Signup: `https://app.teleionlabs.com/start`
-- Grok Bot Workspace Console: `https://app.teleionlabs.com/grokbot`
-- Authenticated Remote MCP: `https://app.teleionlabs.com/mcp/v1` (`9` workspace tools)
-- Public Reference MCP: `https://app.teleionlabs.com/mcp` (`7` read-only audit tools)
+- 1-Click Free Setup: `https://app.teleionlabs.com/grokbot`
+- Interactive Sandbox: `https://teleion-dual-north-star.ta-amps.workers.dev/try-org-brain`
+- Free Starter Templates: `https://teleion-dual-north-star.ta-amps.workers.dev/templates`
+- Authenticated Remote MCP: `https://app.teleionlabs.com/mcp/v1`
+- SEP-2127 Server Card: `https://app.teleionlabs.com/.well-known/mcp/server-card.json`
+- Official MCP Registry: `com.teleionlabs.app/teleion-org-brain` (`v1.0.2`)
 - License: MIT
