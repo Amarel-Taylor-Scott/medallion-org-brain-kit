@@ -11,6 +11,7 @@ from org_brain_kit.computer_use_medallion import (
     verify_promotion_receipt,
 )
 from org_brain_kit.medallion import extract_medallion_sqlite, simulate_recurring_growth
+from org_brain_kit.skeletal_clone_engine import ParametricQuestionLattice, build_skeletal_entity_clone, load_skeletal_clone_grid
 
 
 def main() -> int:
@@ -41,10 +42,18 @@ def main() -> int:
         default=None,
         help="Verify an RFC 8785 JCS promotion receipt JSON file.",
     )
+    parser.add_argument("--question-lattice-stats", action="store_true", help="Emit 6-axis parametric question lattice capacity and skeletal clone preview.")
     args = parser.parse_args()
 
     grid = load_medallion_grid(args.grid)
     indent = int(grid["computer_use_medallion"]["json_indent"])
+
+    if args.question_lattice_stats:
+        sgrid = load_skeletal_clone_grid()
+        lat = ParametricQuestionLattice(sgrid)
+        demo = build_skeletal_entity_clone("demo_pa_hvac", "trade_hvac_heating_cooling", "US-PA", "scrape_osint", "<p>PA123456 wp-content servicetitan</p>", {"server": "cloudflare"}, sgrid)
+        print(json.dumps({"lattice_capacity": lat.total_capacity(), "skeletal_clone_preview": {"clone_id": demo["clone_id"], "lifecycle_state": demo["lifecycle_state"], "mean_confidence_0_100": demo["mean_confidence_0_100"], "top_explicit_question": demo["queued_questions"]["explicit_questions"][0]}}, indent=indent))
+        return 0
 
     if args.verify_receipt:
         receipt = json.loads(Path(args.verify_receipt).read_text(encoding="utf-8"))

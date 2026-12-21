@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "medallion-org-brain-kit"
-version = "0.2.0"
+version = "0.3.0"
 description = "Pure-stdlib Bronze -> Silver -> Gold SQLite FTS5 Org Brain Knowledge Medallion with Computer-Use 0-100 analog screen-episode promotion (70.0 Gold floor, sub-70 Silver retention), RFC 8785 JCS receipts, OS-14 secret scrubbing, and seeded growth simulation."
 readme = "README.md"
 license = { file = "LICENSE" }

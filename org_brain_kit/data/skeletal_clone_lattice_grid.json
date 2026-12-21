@@ -1,0 +1,482 @@
+{
+  "schema_id": "teleion.org_brain.skeletal_clone_and_question_lattice_grid.v1",
+  "grid_id": "skeletal_entity_clone_explicit_fsm_and_question_lattice_v1",
+  "generation": 1,
+  "ledger_state": "verified",
+  "active_regime": "analog_usable_70_floor",
+  "parameter_bounds": {
+    "usable_confidence_floor_0_100": {
+      "low": 50.0,
+      "high": 95.0,
+      "auto_expand_multiplier": 1.05
+    },
+    "max_questions_per_dispatch": {
+      "low": 1,
+      "high": 64,
+      "auto_expand_multiplier": 2.0
+    }
+  },
+  "regimes": {
+    "analog_usable_70_floor": {
+      "stage": "promoted",
+      "usable_confidence_floor_0_100": 70.0,
+      "corroboration_band_floor_0_100": 40.0,
+      "high_authority_floor_0_100": 88.0,
+      "max_questions_per_dispatch": 12
+    }
+  },
+  "scaling": {
+    "score_max": 100.0,
+    "round_digits": 2,
+    "default_prior_confidence": 28.0,
+    "public_dom_signal_confidence": 84.0,
+    "public_license_token_confidence": 86.0,
+    "inferred_archetype_confidence": 62.0,
+    "metadata_only_upload_boost": 22.0,
+    "full_file_upload_boost": 34.0,
+    "explicit_answer_boost": 44.0,
+    "implicit_probe_boost": 16.0,
+    "edge_base_strength": 48.0,
+    "edge_corroborated_boost": 36.0,
+    "json_indent": 2
+  },
+  "weights": {
+    "node_confidence": {
+      "source_authority": 0.35,
+      "cross_record_corroboration": 0.3,
+      "temporal_freshness": 0.2,
+      "schema_completeness": 0.15
+    },
+    "question_priority": {
+      "confidence_deficit_below_floor": 0.5,
+      "operational_criticality": 0.3,
+      "downstream_edge_leverage": 0.2
+    }
+  },
+  "explicit_transition_table": {
+    "initial_state": "UNINITIALIZED",
+    "terminal_or_steady_states": [
+      "CALIBRATED_CONTINUOUS_SYNC"
+    ],
+    "states": [
+      "UNINITIALIZED",
+      "SKELETAL_CLONE_ADOPTED",
+      "SKELETAL_TEMPLATE_SEEDED",
+      "SKELETAL_OSINT_SCRAPED",
+      "INGESTION_ATTACHED",
+      "BACKGROUND_PROBING_ACTIVE",
+      "CALIBRATED_CONTINUOUS_SYNC",
+      "QUARANTINED_HALT"
+    ],
+    "transitions": [
+      {
+        "from_state": "UNINITIALIZED",
+        "event": "adopt_prebuilt_clone",
+        "guard": "always",
+        "to_state": "SKELETAL_CLONE_ADOPTED"
+      },
+      {
+        "from_state": "UNINITIALIZED",
+        "event": "seed_archetype_template",
+        "guard": "always",
+        "to_state": "SKELETAL_TEMPLATE_SEEDED"
+      },
+      {
+        "from_state": "UNINITIALIZED",
+        "event": "scrape_public_surface",
+        "guard": "always",
+        "to_state": "SKELETAL_OSINT_SCRAPED"
+      },
+      {
+        "from_state": "SKELETAL_CLONE_ADOPTED",
+        "event": "attach_ingestion_payload",
+        "guard": "always",
+        "to_state": "INGESTION_ATTACHED"
+      },
+      {
+        "from_state": "SKELETAL_TEMPLATE_SEEDED",
+        "event": "attach_ingestion_payload",
+        "guard": "always",
+        "to_state": "INGESTION_ATTACHED"
+      },
+      {
+        "from_state": "SKELETAL_OSINT_SCRAPED",
+        "event": "attach_ingestion_payload",
+        "guard": "always",
+        "to_state": "INGESTION_ATTACHED"
+      },
+      {
+        "from_state": "SKELETAL_CLONE_ADOPTED",
+        "event": "dispatch_question_wave",
+        "guard": "always",
+        "to_state": "BACKGROUND_PROBING_ACTIVE"
+      },
+      {
+        "from_state": "SKELETAL_TEMPLATE_SEEDED",
+        "event": "dispatch_question_wave",
+        "guard": "always",
+        "to_state": "BACKGROUND_PROBING_ACTIVE"
+      },
+      {
+        "from_state": "SKELETAL_OSINT_SCRAPED",
+        "event": "dispatch_question_wave",
+        "guard": "always",
+        "to_state": "BACKGROUND_PROBING_ACTIVE"
+      },
+      {
+        "from_state": "INGESTION_ATTACHED",
+        "event": "dispatch_question_wave",
+        "guard": "always",
+        "to_state": "BACKGROUND_PROBING_ACTIVE"
+      },
+      {
+        "from_state": "BACKGROUND_PROBING_ACTIVE",
+        "event": "apply_probe_answers",
+        "guard": "below_usable_floor",
+        "to_state": "BACKGROUND_PROBING_ACTIVE"
+      },
+      {
+        "from_state": "BACKGROUND_PROBING_ACTIVE",
+        "event": "apply_probe_answers",
+        "guard": "meets_usable_floor",
+        "to_state": "CALIBRATED_CONTINUOUS_SYNC"
+      },
+      {
+        "from_state": "CALIBRATED_CONTINUOUS_SYNC",
+        "event": "attach_ingestion_payload",
+        "guard": "always",
+        "to_state": "BACKGROUND_PROBING_ACTIVE"
+      },
+      {
+        "from_state": "CALIBRATED_CONTINUOUS_SYNC",
+        "event": "apply_probe_answers",
+        "guard": "meets_usable_floor",
+        "to_state": "CALIBRATED_CONTINUOUS_SYNC"
+      },
+      {
+        "from_state": "BACKGROUND_PROBING_ACTIVE",
+        "event": "detect_integrity_hazard",
+        "guard": "always",
+        "to_state": "QUARANTINED_HALT"
+      }
+    ]
+  },
+  "surface_fingerprints": {
+    "tech_markers": {
+      "wordpress": [
+        "wp-content",
+        "wp-json"
+      ],
+      "php_runtime": [
+        ".php",
+        "php"
+      ],
+      "iis_aspnet": [
+        "microsoft-iis",
+        "asp.net",
+        ".aspx"
+      ],
+      "wix_hosted": [
+        "wix.com",
+        "wixstatic"
+      ],
+      "squarespace_hosted": [
+        "squarespace"
+      ],
+      "webflow_hosted": [
+        "webflow"
+      ],
+      "gtm_analytics": [
+        "googletagmanager",
+        "gtag("
+      ]
+    },
+    "embedded_widget_markers": {
+      "servicetitan_fsm": [
+        "servicetitan"
+      ],
+      "housecall_pro_fsm": [
+        "housecallpro"
+      ],
+      "jobber_fsm": [
+        "getjobber",
+        "jobber"
+      ],
+      "quickbooks_payments": [
+        "intuit.com",
+        "quickbooks"
+      ],
+      "calendly_booking": [
+        "calendly.com"
+      ]
+    },
+    "regulatory_regexes": {
+      "pa_hic_registration": "\\bPA\\s*#?\\s*\\d{5,7}\\b",
+      "usdot_carrier_id": "\\bUSDOT\\s*#?\\s*\\d{5,8}\\b",
+      "epa_section_608": "\\bEPA\\s*(?:Section\\s*)?608\\b",
+      "nrmca_penndot_spec": "\\b(?:NRMCA|PennDOT|ASTM\\s*C(?:39|94|33))\\b",
+      "pagwis_well_act610": "\\b(?:PaGWIS|Act\\s*610|DCNR|hydrofrack|submersible\\s+pump)\\b"
+    }
+  },
+  "lattice_axes": {
+    "archetype_profiles": [
+      "trade_hvac_heating_cooling",
+      "trade_concrete_readymix",
+      "trade_rock_gravel_aggregates",
+      "trade_water_well_pump",
+      "trade_plumbing_hydronics",
+      "trade_local_delivery_ltl",
+      "trade_regional_freight_carrier",
+      "trade_electrical_controls",
+      "trade_roofing_exterior",
+      "trade_excavation_earthwork",
+      "trade_septic_wastewater",
+      "trade_commercial_refrigeration",
+      "trade_masonry_precast",
+      "trade_paving_asphalt",
+      "trade_crane_rigging",
+      "trade_landscaping_hardscape",
+      "trade_pest_environmental",
+      "trade_auto_fleet_repair",
+      "smb_manufacturing_jobshop",
+      "smb_wholesale_distributor",
+      "smb_property_facilities",
+      "agency_fractional_ops",
+      "pro_services_accounting_tax",
+      "software_ai_agent_team"
+    ],
+    "jurisdiction_scopes": [
+      "US-PA",
+      "US-NY",
+      "US-NJ",
+      "US-OH",
+      "US-MD",
+      "US-DE",
+      "US-VA",
+      "US-WV",
+      "US-TX",
+      "US-FL",
+      "US-CA",
+      "US-IL",
+      "US-GA",
+      "US-NC",
+      "US-MI",
+      "US-TN",
+      "US-IN",
+      "US-MO",
+      "US-WI",
+      "US-MN",
+      "US-CO",
+      "US-AZ",
+      "US-WA",
+      "US-MA",
+      "US-SC",
+      "US-AL",
+      "US-LA",
+      "US-KY",
+      "US-OR",
+      "US-OK",
+      "US-CT",
+      "US-IA",
+      "US-MS",
+      "US-AR",
+      "US-KS",
+      "US-UT",
+      "US-NV",
+      "US-NM",
+      "US-NE",
+      "US-ID",
+      "US-HI",
+      "US-NH",
+      "US-ME",
+      "US-MT",
+      "US-RI",
+      "US-DE-CORP",
+      "US-WY-LLC",
+      "US-MUNICIPAL-PHL",
+      "US-MUNICIPAL-PIT",
+      "US-FEDERAL-DOT",
+      "US-FEDERAL-EPA",
+      "CA-PROVINCIAL"
+    ],
+    "operational_slots": [
+      {
+        "id": "entity_incorporation",
+        "criticality": 0.92,
+        "edge_leverage": 0.88,
+        "prompt_stem": "What legal entity structure (LLC, S-Corp, C-Corp, DBA) and state of incorporation govern contracts and tax filings"
+      },
+      {
+        "id": "accounting_ledger_system",
+        "criticality": 0.96,
+        "edge_leverage": 0.95,
+        "prompt_stem": "Which system of record holds the general ledger and job-costing chart of accounts (QuickBooks Online, QuickBooks Desktop, Xero, Sage, or spreadsheets)"
+      },
+      {
+        "id": "dispatch_and_scheduling",
+        "criticality": 0.9,
+        "edge_leverage": 0.91,
+        "prompt_stem": "How are field technicians, trucks, or crews dispatched and routed daily (ServiceTitan, Jobber, Housecall Pro, dispatch spreadsheet, or SMS/Grokbot)"
+      },
+      {
+        "id": "estimating_and_quoting",
+        "criticality": 0.89,
+        "edge_leverage": 0.87,
+        "prompt_stem": "How are customer estimates, unit material price sheets, and margin markups authored and approved before send"
+      },
+      {
+        "id": "licensing_and_registrations",
+        "criticality": 0.94,
+        "edge_leverage": 0.86,
+        "prompt_stem": "Which state registrations (such as PA HIC), municipal trade licenses, or federal certifications (EPA 608, USDOT, DCNR) are active and when do they renew"
+      },
+      {
+        "id": "permits_and_inspections",
+        "criticality": 0.91,
+        "edge_leverage": 0.89,
+        "prompt_stem": "How are municipal building/mechanical permits, quarry/environmental permits, or well completion logs tracked from application to final sign-off"
+      },
+      {
+        "id": "invoicing_and_receivables",
+        "criticality": 0.93,
+        "edge_leverage": 0.9,
+        "prompt_stem": "What payment terms (COD, Net-30, progress draws, retainage, lien waivers) and collection follow-ups apply across residential vs commercial jobs"
+      },
+      {
+        "id": "fleet_and_equipment_assets",
+        "criticality": 0.85,
+        "edge_leverage": 0.84,
+        "prompt_stem": "How are service vans, tri-axle dumps, mixer drums, or drilling rigs tracked for maintenance, DOT inspections, and fuel surcharges"
+      },
+      {
+        "id": "inventory_and_materials",
+        "criticality": 0.86,
+        "edge_leverage": 0.85,
+        "prompt_stem": "How are parts, refrigerant cylinders, aggregate stockpiles, pumps, or pipe inventory counted and reorder points triggered"
+      },
+      {
+        "id": "vendor_and_subcontractor_ap",
+        "criticality": 0.84,
+        "edge_leverage": 0.86,
+        "prompt_stem": "How are supply-house rebates, subcontractorCOIs (certificates of insurance), W-9s, and vendor price increases verified against POs"
+      },
+      {
+        "id": "change_orders_and_scope",
+        "criticality": 0.88,
+        "edge_leverage": 0.87,
+        "prompt_stem": "How are mid-job scope changes, rock clauses, hidden-damage adders, or extra yardage/footage approved and linked to the base contract"
+      },
+      {
+        "id": "warranties_and_callbacks",
+        "criticality": 0.82,
+        "edge_leverage": 0.8,
+        "prompt_stem": "How are manufacturer equipment serial warranties, workmanship warranty windows, and non-billable callback root causes logged"
+      },
+      {
+        "id": "insurance_and_bonding",
+        "criticality": 0.87,
+        "edge_leverage": 0.82,
+        "prompt_stem": "Where are active General Liability, Workers Comp, Commercial Auto, and performance/road bond policies stored and policy limits tracked"
+      },
+      {
+        "id": "payroll_and_prevailing_wage",
+        "criticality": 0.86,
+        "edge_leverage": 0.83,
+        "prompt_stem": "Which payroll provider (Gusto, ADP, Paychex, QuickBooks Payroll) handles timesheets, overtime, piece-rate, or certified prevailing-wage reports"
+      },
+      {
+        "id": "safety_osha_and_incidents",
+        "criticality": 0.85,
+        "edge_leverage": 0.79,
+        "prompt_stem": "How are OSHA tailgate logs, trench/confined-space checks, SDS sheets, or MSHA quarry safety inspections archived"
+      },
+      {
+        "id": "customer_financing_and_deposits",
+        "criticality": 0.78,
+        "edge_leverage": 0.76,
+        "prompt_stem": "Which deposit rules and third-party financing partners (Wisetack, Synchrony, GreenSky, equipment leasing) are offered on proposals"
+      },
+      {
+        "id": "seasonal_capacity_and_pricing",
+        "criticality": 0.77,
+        "edge_leverage": 0.75,
+        "prompt_stem": "How do peak-season emergency rates, winter frost-law weight limits, or preventive maintenance memberships adjust scheduling priority"
+      },
+      {
+        "id": "document_storage_and_silos",
+        "criticality": 0.91,
+        "edge_leverage": 0.94,
+        "prompt_stem": "Across which folders, cloud drives (Google Drive, OneDrive, Dropbox), email inboxes, and local PCs do operational PDFs and spreadsheets live"
+      }
+    ],
+    "implicit_epistemic_probes": [
+      {
+        "id": "doc_canonical_class",
+        "prompt_stem": "Classify document into canonical ontology type (gl_export, invoice, estimate, signed_contract, permit, license, coi, bol_ticket, chat_note) with 0-100 confidence"
+      },
+      {
+        "id": "draft_vs_authoritative_status",
+        "prompt_stem": "Score 0-100 whether this record is an unapproved draft/template versus an executed, signed, or posted authoritative record"
+      },
+      {
+        "id": "temporal_effective_window",
+        "prompt_stem": "Extract effective_from and effective_to dates and compute 0-100 freshness decay relative to current seasonal/rate cycle"
+      },
+      {
+        "id": "supersession_lineage",
+        "prompt_stem": "Determine 0-100 link strength that this document supersedes or amends an earlier quote, price sheet, or SOP version"
+      },
+      {
+        "id": "counterparty_entity_link",
+        "prompt_stem": "Resolve customer, vendor, job-site parcel, or carrier entity ID and score 0-100 entity-link confidence"
+      },
+      {
+        "id": "permit_and_license_link",
+        "prompt_stem": "Score 0-100 compliance link between this job/site and required PA HIC, municipal mechanical permit, USDOT, or DCNR well record"
+      },
+      {
+        "id": "monetary_total_reconciliation",
+        "prompt_stem": "Verify line-item quantities x unit prices against subtotal, tax, retainage, and ledger posting (0-100 arithmetic consistency)"
+      },
+      {
+        "id": "contradiction_and_contention",
+        "prompt_stem": "Detect conflicting terms, rates, or dates against existing Gold/Silver graph nodes and score contention severity 0-100"
+      },
+      {
+        "id": "missing_attachment_detector",
+        "prompt_stem": "Identify referenced exhibits, lien waivers, test cylinders, POD photos, or signatures missing from the packet (0-100 completeness)"
+      },
+      {
+        "id": "authority_and_signer_role",
+        "prompt_stem": "Infer author/approver authority weight (owner, CPA, dispatcher, field tech, automated vendor portal) on a 0-100 scale"
+      },
+      {
+        "id": "sensitivity_and_redaction_tier",
+        "prompt_stem": "Classify PII, banking/ACH, tax EIN, or credential exposure risk so OS-14 redaction or metadata-only indexing is enforced"
+      },
+      {
+        "id": "unit_cost_and_margin_drift",
+        "prompt_stem": "Compare unit material/labor cost on this record against trailing 90-day supplier baseline to flag margin erosion 0-100"
+      },
+      {
+        "id": "causal_workflow_prerequisite",
+        "prompt_stem": "Score 0-100 whether upstream prerequisite edges (deposit received, permit issued, utility mark-out PA One Call) are satisfied"
+      },
+      {
+        "id": "next_smallest_human_question",
+        "prompt_stem": "If composite node confidence < 70.0 usable floor, synthesize the single highest-information-gain yes-free clarification question"
+      }
+    ],
+    "execution_channels": [
+      "grokbot_background_agent",
+      "skydive_computer_use_harvester",
+      "web_manual_or_metadata_upload"
+    ],
+    "confidence_bands": [
+      "band_00_39_exploratory_seed",
+      "band_40_69_sub_floor_corroborate",
+      "band_70_87_usable_operational",
+      "band_88_100_high_authority_audit"
+    ]
+  }
+}

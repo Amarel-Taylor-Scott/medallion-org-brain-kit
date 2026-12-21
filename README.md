@@ -82,3 +82,15 @@ Screen Episodes & Docs -> OS-14 Secret Firewall -> Bronze (Immutable) -> Silver 
 ## License
 
 MIT License. See [LICENSE](LICENSE).
+
+
+## Skeletal Digital Clone, Explicit Transition Table & 3.77M Parametric Question Lattice (`v0.3.0`)
+
+`org_brain_kit` v0.3.0 adds `skeletal_clone_engine.py` (`config/skeletal_clone_lattice_grid.json`) enabling zero-cold-start Org-Brain onboarding across three modes (`adopt_clone`, `template`, `scrape_osint`) and two flexible upload modes (`full_document` and privacy-preserving `metadata_manifest_only`):
+
+- **Zero Implicit State Machines:** Declarative `ExplicitTransitionTable` emitting RFC 8785 JCS SHA-256 transition receipts (`UNINITIALIZED -> SKELETAL_* -> INGESTION_ATTACHED -> BACKGROUND_PROBING_ACTIVE -> CALIBRATED_CONTINUOUS_SYNC`).
+- **3,773,952 Parametric Situational Questions:** `24` archetypes x `52` jurisdictions x `18` operational discovery slots x `14` implicit background document/edge epistemic probes x `3` execution channels (`grokbot_background_agent`, `skydive_computer_use_harvester`, `web_manual_or_metadata_upload`) x `4` analog `0-100` confidence bands (`70.0` default usable floor, zero binary yes/no framing).
+
+```bash
+medallion-org-brain --question-lattice-stats
+```
