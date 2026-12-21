@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medallion-org-brain-kit"
+version = "0.1.0"
+description = "Pure-stdlib Bronze -> Silver -> Gold SQLite FTS5 Org Brain Knowledge Medallion with automatic secret/PII scrubbing and seeded correlated-risk Monte Carlo growth simulation."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+
+[project.scripts]
+medallion-org-brain = "org_brain_kit.cli:main"
+
+[tool.setuptools]
+packages = ["org_brain_kit"]

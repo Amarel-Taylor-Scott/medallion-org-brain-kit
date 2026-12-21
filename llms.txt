@@ -1,0 +1,23 @@
+# medallion-org-brain-kit (MIT Open-Core Org Brain Medallion & MCP Kit)
+
+> Pure-stdlib Python 3.10+ Bronze -> Silver -> Gold SQLite FTS5 Org Brain Knowledge Medallion with automatic secret/PII scrubbing, explicit epistemic provenance labels, a seeded correlated-risk Monte Carlo growth simulator, and a Remote OAuth 2.1 MCP plugin bundle.
+
+## Key Artifacts
+- [README.md](README.md): Overview, capabilities, quickstart, and Analog Org Brain ecosystem integration.
+- [SKILL.md](SKILL.md): Root agent skill specification, declarative grid overview, and Python/CLI usage.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Clean-room originality notice and prior-art citations.
+- [config/medallion_sim_grid.json](config/medallion_sim_grid.json): Declarative atom keyword taxonomy and Monte Carlo simulation parameters.
+- [org_brain_kit/medallion.py](org_brain_kit/medallion.py): Core secret scrubber, SQLite FTS5 extractor, and seeded growth simulator.
+- [plugins/teleion-org-brain/README.md](plugins/teleion-org-brain/README.md): Remote OAuth 2.1 MCP plugin manifest and zero-dependency endpoint verifier.
+- [tests/test_org_brain_kit.py](tests/test_org_brain_kit.py): Deterministic unit, FTS5, and conformance test suite.
+- [LICENSE](LICENSE): MIT License.
+
+## Quickstart
+- Distill demo docs & run seeded simulation: `python3 -m org_brain_kit.cli --docs-dir examples/demo_docs --sqlite-out /tmp/medallion_demo.sqlite`
+- Run test suite: `python3 -m unittest discover -s tests -v`
+
+## Companion Platform & Open-Core Ecosystem
+- [Teleion Labs Analog Org Brain](https://teleionlabs.com/): Managed multi-agent edge context vaults, continuous `0-100` Confidence & Contention scoring, and OAuth 2.1 MCP memory.
+- [Org Brain Readiness & Contention Grader](https://app.teleionlabs.com/grader): Interactive diagnostic for organizational context contention, signal freshness, and workspace readiness.
+- [Plans & Value-Metric Packaging](https://app.teleionlabs.com/pricing): Free Sandbox, Pro, Team, and Multi-Client Agency vaults scaled by Weighted Context Signals.
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Pure-stdlib Org Brain workspace generator across 7 composable presets and `0-100` analog epistemic calibration.
