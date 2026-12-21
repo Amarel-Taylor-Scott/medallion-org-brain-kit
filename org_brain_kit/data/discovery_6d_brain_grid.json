@@ -1,0 +1,298 @@
+{
+  "schema_id": "teleion.org_brain.discovery_engine_and_6d_analog_brain_grid.v1",
+  "grid_id": "teleion_discovery_engine_6d_uncertainty_and_benchmark_v1",
+  "generation": 1,
+  "ledger_state": "verified",
+  "active_regime": "production_6d_analog_voi",
+  "parameter_bounds": {
+    "usable_confidence_floor_0_100": {
+      "low": 50.0,
+      "high": 95.0,
+      "auto_expand_multiplier": 1.05
+    },
+    "voi_cost_epsilon": {
+      "low": 0.001,
+      "high": 1.0,
+      "auto_expand_multiplier": 2.0
+    },
+    "discovery_budget_per_org": {
+      "low": 4,
+      "high": 64,
+      "auto_expand_multiplier": 2.0
+    }
+  },
+  "regimes": {
+    "production_6d_analog_voi": {
+      "stage": "promoted",
+      "usable_confidence_floor_0_100": 70.0,
+      "operational_relevance_floor_0_100": 55.0,
+      "freshness_half_life_days": 365.0,
+      "relevance_half_life_days": 540.0,
+      "voi_cost_epsilon": 0.05,
+      "discovery_budget_per_org": 14,
+      "synthetic_orgs_per_vertical": 10
+    }
+  },
+  "scaling": {
+    "score_max": 100.0,
+    "round_digits": 2,
+    "brier_round_digits": 4,
+    "json_indent": 2,
+    "unknown_interval_low": 0.0,
+    "unknown_interval_high": 100.0,
+    "observed_base_half_width": 18.0,
+    "corroboration_step_boost": 24.0,
+    "corroboration_base": 34.0,
+    "stale_document_age_days": 1825.0,
+    "fresh_document_age_days": 30.0,
+    "expiring_window_days": 45.0,
+    "zip_digits_len": 5,
+    "pa_hic_digits_len": 6,
+    "high_entity_res_score": 97.0,
+    "ambiguous_entity_res_score": 38.0
+  },
+  "authority_priors_0_100": {
+    "authenticated_ledger_api": 96.0,
+    "signed_executed_contract": 94.0,
+    "state_or_municipal_registry": 93.0,
+    "owner_direct_confirmation": 91.0,
+    "finalized_paid_invoice": 89.0,
+    "public_company_website": 74.0,
+    "internal_spreadsheet_export": 72.0,
+    "recent_unverified_email_or_sms": 46.0,
+    "unsigned_draft_estimate": 31.0
+  },
+  "organizational_representations": [
+    "synthetic_organization",
+    "industry_archetype",
+    "public_data_organizational_twin",
+    "living_organizational_brain"
+  ],
+  "document_retention_modes": {
+    "reference_only": {
+      "stores_raw_bytes": false,
+      "stores_embeddings": false,
+      "stores_structured_assertions": false,
+      "authority_cap_multiplier": 0.72
+    },
+    "metadata": {
+      "stores_raw_bytes": false,
+      "stores_embeddings": false,
+      "stores_structured_assertions": true,
+      "authority_cap_multiplier": 0.86
+    },
+    "semantic": {
+      "stores_raw_bytes": false,
+      "stores_embeddings": true,
+      "stores_structured_assertions": true,
+      "authority_cap_multiplier": 0.93
+    },
+    "structured": {
+      "stores_raw_bytes": false,
+      "stores_embeddings": true,
+      "stores_structured_assertions": true,
+      "authority_cap_multiplier": 0.97
+    },
+    "full_document": {
+      "stores_raw_bytes": true,
+      "stores_embeddings": true,
+      "stores_structured_assertions": true,
+      "authority_cap_multiplier": 1.0
+    }
+  },
+  "task_ledger_transitions": {
+    "initial_state": "QUEUED",
+    "states": [
+      "QUEUED",
+      "DISPATCHED",
+      "RESOLVED",
+      "BLOCKED_CHANNEL_FALLBACK",
+      "REOPENED_ON_NEW_EVIDENCE"
+    ],
+    "transitions": [
+      {"from_state": "QUEUED", "event": "dispatch_task", "to_state": "DISPATCHED"},
+      {"from_state": "DISPATCHED", "event": "record_evidence", "to_state": "RESOLVED"},
+      {"from_state": "DISPATCHED", "event": "channel_inaccessible", "to_state": "BLOCKED_CHANNEL_FALLBACK"},
+      {"from_state": "BLOCKED_CHANNEL_FALLBACK", "event": "dispatch_alternate_channel", "to_state": "DISPATCHED"},
+      {"from_state": "RESOLVED", "event": "new_contradiction_or_decay", "to_state": "REOPENED_ON_NEW_EVIDENCE"},
+      {"from_state": "REOPENED_ON_NEW_EVIDENCE", "event": "dispatch_task", "to_state": "DISPATCHED"}
+    ]
+  },
+  "twelve_question_families": [
+    {
+      "family_id": "organizational_identity",
+      "business_value": 0.88,
+      "base_cost": 0.25,
+      "urgency": 0.82,
+      "target_fact": "legal_incorporation_and_addresses",
+      "prompt_template": "Verify legal incorporation state, structure, and distinct operating vs registered vs billing addresses for {industry} ({software})."
+    },
+    {
+      "family_id": "technology_discovery",
+      "business_value": 0.92,
+      "base_cost": 0.22,
+      "urgency": 0.90,
+      "target_fact": "accounting_and_dispatch_stack",
+      "prompt_template": "Identify authoritative accounting ledger and field-dispatch software powering {function} in {industry}."
+    },
+    {
+      "family_id": "entity_discovery",
+      "business_value": 0.90,
+      "base_cost": 0.30,
+      "urgency": 0.85,
+      "target_fact": "canonical_customers_vendors_staff",
+      "prompt_template": "Resolve deduplicated customers, suppliers, and certified technicians across {software} records."
+    },
+    {
+      "family_id": "relationship_discovery",
+      "business_value": 0.94,
+      "base_cost": 0.28,
+      "urgency": 0.88,
+      "target_fact": "prior_property_technician",
+      "prompt_template": "Link service property, installed equipment serials, and prior assigned technician for {entity}."
+    },
+    {
+      "family_id": "document_classification",
+      "business_value": 0.89,
+      "base_cost": 0.18,
+      "urgency": 0.86,
+      "target_fact": "comparable_install_quote",
+      "prompt_template": "Classify {entity} records into quotes, finalized invoices, receipts, pricebooks, or contracts."
+    },
+    {
+      "family_id": "document_authority",
+      "business_value": 0.95,
+      "base_cost": 0.20,
+      "urgency": 0.92,
+      "target_fact": "unpaid_invoices",
+      "prompt_template": "Separate signed executed agreements and posted open receivables from unsigned draft estimates in {software}."
+    },
+    {
+      "family_id": "confidence_assessment",
+      "business_value": 0.93,
+      "base_cost": 0.32,
+      "urgency": 0.87,
+      "target_fact": "post_cost_job_profitability",
+      "prompt_template": "Corroborate job revenue against actual labor timecards and supplier material POs for {industry}."
+    },
+    {
+      "family_id": "contradiction_discovery",
+      "business_value": 0.91,
+      "base_cost": 0.26,
+      "urgency": 0.89,
+      "target_fact": "competing_address_roles",
+      "prompt_template": "Disambiguate conflicting addresses or pricing records across website, registry, and invoices without overwriting."
+    },
+    {
+      "family_id": "temporal_discovery",
+      "business_value": 0.96,
+      "base_cost": 0.21,
+      "urgency": 0.95,
+      "target_fact": "expiring_permits_and_coi",
+      "prompt_template": "Audit effective dates and upcoming expirations on contractor licenses, permits, and insurance certificates."
+    },
+    {
+      "family_id": "process_discovery",
+      "business_value": 0.84,
+      "base_cost": 0.29,
+      "urgency": 0.78,
+      "target_fact": "financing_and_change_order_workflow",
+      "prompt_template": "Map approval workflow for customer financing settlements, purchase orders, and field change orders."
+    },
+    {
+      "family_id": "knowledge_gap_discovery",
+      "business_value": 0.92,
+      "base_cost": 0.24,
+      "urgency": 0.90,
+      "target_fact": "preventative_maintenance_due",
+      "prompt_template": "Identify properties, fleet units, or equipment missing scheduled preventative maintenance intervals."
+    },
+    {
+      "family_id": "outcome_verification",
+      "business_value": 0.95,
+      "base_cost": 0.23,
+      "urgency": 0.93,
+      "target_fact": "active_equipment_warranty",
+      "prompt_template": "Verify invoice payment settlement and active OEM/labor warranty coverage on installed {entity}."
+    }
+  ],
+  "compositional_axes": {
+    "industries_25": [
+      "hvac_contractor", "concrete_contractor", "excavation_business", "well_drilling_company",
+      "gravel_supplier", "local_delivery_company", "freight_carrier", "electrical_contractor",
+      "property_management_firm", "small_manufacturer", "plumbing_contractor", "roofing_contractor",
+      "commercial_mechanical", "landscaping_hardscape", "pest_control_operator", "auto_fleet_repair",
+      "solar_storage_installer", "fire_protection_sprinkler", "crane_rigging_service", "septic_wastewater",
+      "cold_chain_distributor", "custom_metal_fabricator", "cpa_bookkeeping_practice", "insurance_brokerage",
+      "multi_agent_software_studio"
+    ],
+    "business_functions_12": [
+      "accounting_receivables", "dispatch_scheduling", "estimating_pricing", "licensing_permits",
+      "procurement_inventory", "fleet_equipment", "warranty_service", "financing_settlements",
+      "payroll_job_costing", "safety_environmental", "customer_retention", "vendor_subcontractors"
+    ],
+    "entity_types_20": [
+      "customer_invoice", "unsigned_estimate", "service_property", "equipment_unit",
+      "technician_assignment", "supplier_purchase_order", "financing_application", "pricebook_catalog",
+      "contractor_registration", "municipal_permit", "insurance_certificate", "warranty_registration",
+      "maintenance_agreement", "fleet_vehicle", "batch_or_scale_ticket", "proof_of_delivery",
+      "change_order_addendum", "timecard_certified_payroll", "executed_master_contract", "bank_settlement_row"
+    ],
+    "execution_channels_4": [
+      "grokbot_authorized_agent",
+      "openai_skydive_computer_use",
+      "teleion_cloud_osint_worker",
+      "manual_or_metadata_web_portal"
+    ]
+  },
+  "recursive_signal_triggers": {
+    "synchrony_or_wells_fargo_financing": [
+      {"family_id": "process_discovery", "urgency_boost": 0.14, "spawned_procedure": "Reconcile Wells Fargo / Synchrony financed customer applications against bank settlement deposits and merchant fee deductions."},
+      {"family_id": "document_authority", "urgency_boost": 0.12, "spawned_procedure": "Separate pending financing pre-qualifications from funded completed installations."}
+    ],
+    "flat_rate_or_virtual_pricing": [
+      {"family_id": "document_classification", "urgency_boost": 0.13, "spawned_procedure": "Index active flat-rate pricebook tiers and flag historical 5-year-old contract rates as low operational relevance."},
+      {"family_id": "confidence_assessment", "urgency_boost": 0.11, "spawned_procedure": "Compute realized gross margin per flat-rate job after technician hours and supply-house POs."}
+    ],
+    "mitsubishi_or_oem_dealer": [
+      {"family_id": "outcome_verification", "urgency_boost": 0.15, "spawned_procedure": "Verify OEM Diamond/Elite extended compressor & parts warranty registrations per installed serial number."},
+      {"family_id": "knowledge_gap_discovery", "urgency_boost": 0.11, "spawned_procedure": "Flag installed heat-pump systems due for annual coil & refrigerant preventative maintenance."}
+    ],
+    "missing_homepage_state_license": [
+      {"family_id": "temporal_discovery", "urgency_boost": 0.18, "spawned_procedure": "Query PA Attorney General HIC registry and decentralized municipal permit portals (Scranton / Philadelphia / township) for active registration status."}
+    ],
+    "multi_county_or_multi_branch": [
+      {"family_id": "relationship_discovery", "urgency_boost": 0.12, "spawned_procedure": "Map technician territory assignments, drive-time overhead, and branch-level address roles."}
+    ]
+  },
+  "synthetic_benchmark_ten_verticals": [
+    "hvac_contractor",
+    "concrete_contractor",
+    "excavation_business",
+    "well_drilling_company",
+    "gravel_supplier",
+    "local_delivery_company",
+    "freight_carrier",
+    "electrical_contractor",
+    "property_management_firm",
+    "small_manufacturer"
+  ],
+  "seven_owner_outcome_questions": [
+    "unpaid_invoices",
+    "active_equipment_warranty",
+    "prior_property_technician",
+    "comparable_install_quote",
+    "preventative_maintenance_due",
+    "post_cost_job_profitability",
+    "expiring_permits_and_coi"
+  ],
+  "benchmark_method_profiles": {
+    "generic_llm_no_memory": {"uses_docs": false, "uses_graph": false, "filters_authority": false, "filters_freshness": false, "targeted_voi": false, "vertical_priors": false},
+    "flat_vector_rag": {"uses_docs": true, "uses_graph": false, "filters_authority": false, "filters_freshness": false, "targeted_voi": false, "vertical_priors": false},
+    "static_graph_rag": {"uses_docs": true, "uses_graph": true, "filters_authority": false, "filters_freshness": false, "targeted_voi": false, "vertical_priors": false},
+    "fixed_static_questionnaire": {"uses_docs": true, "uses_graph": false, "filters_authority": true, "filters_freshness": false, "targeted_voi": false, "vertical_priors": false},
+    "industry_informed_vertical_pack": {"uses_docs": true, "uses_graph": true, "filters_authority": true, "filters_freshness": false, "targeted_voi": false, "vertical_priors": true},
+    "adaptive_voi_discovery": {"uses_docs": true, "uses_graph": true, "filters_authority": true, "filters_freshness": false, "targeted_voi": true, "vertical_priors": true},
+    "full_teleion_6d_analog_brain": {"uses_docs": true, "uses_graph": true, "filters_authority": true, "filters_freshness": true, "targeted_voi": true, "vertical_priors": true}
+  }
+}

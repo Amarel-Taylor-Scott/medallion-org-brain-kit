@@ -10,6 +10,7 @@ from org_brain_kit.computer_use_medallion import (
     promote_computer_use_episodes,
     verify_promotion_receipt,
 )
+from org_brain_kit.discovery_and_6d_brain import DiscoveryTaskPool, load_discovery_6d_grid, run_synthetic_org_benchmark
 from org_brain_kit.medallion import extract_medallion_sqlite, simulate_recurring_growth
 from org_brain_kit.skeletal_clone_engine import ParametricQuestionLattice, build_skeletal_entity_clone, load_skeletal_clone_grid
 
@@ -43,10 +44,18 @@ def main() -> int:
         help="Verify an RFC 8785 JCS promotion receipt JSON file.",
     )
     parser.add_argument("--question-lattice-stats", action="store_true", help="Emit 6-axis parametric question lattice capacity and skeletal clone preview.")
+    parser.add_argument("--run-100-org-benchmark", action="store_true", help="Run non-cheating 100-organization synthetic reconstruction & 7-method ablation benchmark.")
     args = parser.parse_args()
 
     grid = load_medallion_grid(args.grid)
     indent = int(grid["computer_use_medallion"]["json_indent"])
+
+    if args.run_100_org_benchmark:
+        dgrid = load_discovery_6d_grid()
+        pool = DiscoveryTaskPool(dgrid)
+        bench = run_synthetic_org_benchmark(dgrid)
+        print(json.dumps({"compositional_discovery_space": pool.compositional_space_stats(), "benchmark": bench}, indent=indent))
+        return 0
 
     if args.question_lattice_stats:
         sgrid = load_skeletal_clone_grid()

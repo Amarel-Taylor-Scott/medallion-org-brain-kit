@@ -94,3 +94,17 @@ MIT License. See [LICENSE](LICENSE).
 ```bash
 medallion-org-brain --question-lattice-stats
 ```
+
+## Teleion Discovery Engine, 6D Analog Uncertainty Brain & 100-Org Benchmark (`v0.4.0`)
+
+`org_brain_kit` v0.4.0 adds `discovery_and_6d_brain.py` (`config/discovery_6d_brain_grid.json`), implementing:
+
+- **6-Dimensional Analog Uncertainty Tensor (`0-100`) + Explicit `UNKNOWN_UNOBSERVED` (`0 != unknown`):** Every assertion tracks `assertion_confidence`, `source_authority`, `information_freshness`, `independent_corroboration`, `entity_resolution_confidence`, and `operational_relevance` (so a 5-year-old signed contract keeps high historical authority while decaying in current operational relevance).
+- **Competing Assertion Preservation:** Retains distinct operating, registered-office, and billing addresses simultaneously without silent overwrite.
+- **Analog Knowledge, Deterministic Security:** Probabilistic confidence never substitutes for deterministic tenant/ACL scope authorization (`authorize_agent_action`).
+- **Non-Sequential VoI Discovery Pool (`1,440,000` Compositional Procedures across `12` Question Families) + 5 Document Retention Modes:** Prioritizes tasks by $P(q) = \frac{V(q) \cdot I(q) \cdot R(q) \cdot U(q)}{C(q) + \epsilon}$ with recursive trigger activation and explicit task-ledger transitions.
+- **Non-Cheating 100-Organization Synthetic Reconstruction & 7-Method Ablation Benchmark:** Compares `generic_llm_no_memory`, `flat_vector_rag`, `static_graph_rag`, `fixed_static_questionnaire`, `industry_informed_vertical_pack`, `adaptive_voi_discovery`, and `full_teleion_6d_analog_brain` on 7 real operator questions and Brier calibration error.
+
+```bash
+medallion-org-brain --run-100-org-benchmark
+```
