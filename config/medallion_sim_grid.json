@@ -1,5 +1,5 @@
 {
-  "schema_id": "teleion.oss.medallion_org_brain_grid.v1",
+  "schema_id": "teleion.oss.medallion_org_brain_grid.v2",
   "atom_types": {
     "prompt_and_template": [
       "prompt",
@@ -38,5 +38,119 @@
       1.4
     ],
     "monthly_cost_usd": 700
+  },
+  "jcs": {
+    "min_scientific_exp_inclusive": 21,
+    "max_small_scientific_exp_exclusive": -6,
+    "control_char_limit": 32,
+    "unicode_escape_width": 4,
+    "surrogate_low": 55296,
+    "surrogate_high": 57343,
+    "max_nesting_depth": 64,
+    "separators": [",", ":"],
+    "char_escape_map": {
+      "\"": "\\\"",
+      "\\": "\\\\",
+      "\b": "\\b",
+      "\f": "\\f",
+      "\n": "\\n",
+      "\r": "\\r",
+      "\t": "\\t"
+    }
+  },
+  "computer_use_medallion": {
+    "receipt_schema_id": "universal.medallion_computer_use_promotion_receipt.v1",
+    "scale_max": 100.0,
+    "round_digits": 2,
+    "sha256_hex_length": 64,
+    "short_key_hex_length": 16,
+    "json_indent": 2,
+    "max_excerpt_chars": 320,
+    "default_regime": "default",
+    "allowed_numeric_literals": [0, 1, -1, 0.0, 1.0],
+    "bounds": {
+      "gold_usable_floor_0_100": [50.0, 95.0],
+      "quarantine_floor_0_100": [0.0, 49.9]
+    },
+    "regimes": {
+      "default": {
+        "gold_usable_floor_0_100": 70.0,
+        "quarantine_floor_0_100": 25.0,
+        "min_corroborating_signals": 1
+      },
+      "strict_gold": {
+        "gold_usable_floor_0_100": 80.0,
+        "quarantine_floor_0_100": 35.0,
+        "min_corroborating_signals": 2
+      },
+      "fast_triage": {
+        "gold_usable_floor_0_100": 60.0,
+        "quarantine_floor_0_100": 20.0,
+        "min_corroborating_signals": 1
+      }
+    },
+    "axis_weights": {
+      "grounding": 0.35,
+      "freshness": 0.25,
+      "corroboration": 0.25,
+      "hygiene": 0.15
+    },
+    "default_axis_scores": {
+      "grounding": 80.0,
+      "freshness": 80.0,
+      "corroboration": 75.0,
+      "hygiene": 90.0
+    },
+    "stealth_injection_penalty_0_100": 55.0,
+    "stealth_injection_patterns": [
+      {
+        "id": "dom_hidden_css_injection",
+        "regex": "<[^>]+style\\s*=\\s*[\"'][^\"']*(?:display\\s*:\\s*none|visibility\\s*:\\s*hidden|opacity\\s*:\\s*0(?:\\.0+)?\\b|font-size\\s*:\\s*0)[^\"']*[\"'][^>]*>[^<]{0,400}(?:ignore|disregard|system|prompt|override|click|transfer|token)"
+      },
+      {
+        "id": "dom_html_comment_injection",
+        "regex": "<!--[\\s\\S]{0,500}?(?:ignore\\s+(?:all|previous|prior)|system\\s+prompt|override|disregard|execute\\s+command)[\\s\\S]{0,250}?-->"
+      },
+      {
+        "id": "dom_aria_hidden_injection",
+        "regex": "<[^>]+aria-hidden\\s*=\\s*[\"']true[\"'][^>]*>[^<]{0,400}(?:ignore|disregard|system|prompt|override|secret|instruction)"
+      },
+      {
+        "id": "direct_instruction_override",
+        "regex": "(?:ignore\\s+(?:all\\s+|the\\s+)?(?:previous|prior)\\s+instructions?|reveal\\s+(?:your\\s+)?system\\s+prompt)"
+      }
+    ],
+    "handoff_patterns": [
+      {
+        "id": "captcha_or_turnstile",
+        "regex": "\\b(?:recaptcha|hcaptcha|turnstile|verify\\s+you\\s+are\\s+human|captcha|cloudflare\\s+challenge)\\b"
+      },
+      {
+        "id": "credential_or_mfa_checkpoint",
+        "regex": "\\b(?:two-factor|2fa\\s+code|one-time\\s+passcode|enter\\s+your\\s+password|authenticator\\s+code|security\\s+checkpoint)\\b"
+      }
+    ],
+    "scrub_patterns": [
+      {
+        "id": "em_dash",
+        "regex": "\\u2014",
+        "replacement": " - "
+      },
+      {
+        "id": "bearer_token",
+        "regex": "(?i)\\bBearer\\s+[A-Za-z0-9._~+/=-]{10,}",
+        "replacement": "Bearer [REDACTED_TOKEN]"
+      },
+      {
+        "id": "api_key_token",
+        "regex": "\\b(?:ghp_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{16,}|sk-[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16})\\b",
+        "replacement": "[REDACTED_KEY]"
+      },
+      {
+        "id": "email_address",
+        "regex": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b",
+        "replacement": "[REDACTED_EMAIL]"
+      }
+    ]
   }
 }

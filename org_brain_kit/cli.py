@@ -5,20 +5,77 @@ import argparse
 import json
 from pathlib import Path
 
+from org_brain_kit.computer_use_medallion import (
+    load_medallion_grid,
+    promote_computer_use_episodes,
+    verify_promotion_receipt,
+)
 from org_brain_kit.medallion import extract_medallion_sqlite, simulate_recurring_growth
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Extract Bronze->Silver FTS5 Knowledge Atoms and run Monte Carlo SaaS simulations.")
+    parser = argparse.ArgumentParser(
+        description="Bronze->Silver->Gold Org Brain Knowledge Medallion, Computer-Use 0-100 analog promotion pipeline, and seeded simulator."
+    )
     parser.add_argument("--docs-dir", default="examples/demo_docs")
     parser.add_argument("--sqlite-out", default="/tmp/medallion_demo.sqlite")
-    parser.add_argument("--grid", default="config/medallion_sim_grid.json")
+    parser.add_argument("--grid", default=None, help="Optional path to medallion_sim_grid.json")
+    parser.add_argument(
+        "--promote-episodes-json",
+        default=None,
+        help="Path to JSON file containing Computer-Use screen episodes for Bronze->Silver->Gold 0-100 promotion.",
+    )
+    parser.add_argument(
+        "--regime",
+        default=None,
+        help="Promotion grid regime (default 70/100 Gold floor, strict_gold 80/100, fast_triage 60/100).",
+    )
+    parser.add_argument(
+        "--gold-floor",
+        type=float,
+        default=None,
+        help="Optional 0-100 Gold usable confidence floor override.",
+    )
+    parser.add_argument(
+        "--verify-receipt",
+        default=None,
+        help="Verify an RFC 8785 JCS promotion receipt JSON file.",
+    )
     args = parser.parse_args()
 
-    grid = json.loads(Path(args.grid).read_text(encoding="utf-8"))
+    grid = load_medallion_grid(args.grid)
+    indent = int(grid["computer_use_medallion"]["json_indent"])
+
+    if args.verify_receipt:
+        receipt = json.loads(Path(args.verify_receipt).read_text(encoding="utf-8"))
+        ok = verify_promotion_receipt(receipt, grid=grid)
+        print(
+            json.dumps(
+                {
+                    "valid": ok,
+                    "receipt_sha256": receipt.get("receipt_sha256") if isinstance(receipt, dict) else None,
+                },
+                indent=indent,
+            )
+        )
+        return 0 if ok else 1
+
+    if args.promote_episodes_json:
+        raw = json.loads(Path(args.promote_episodes_json).read_text(encoding="utf-8"))
+        episodes = raw.get("episodes", []) if isinstance(raw, dict) else raw
+        receipt = promote_computer_use_episodes(
+            episodes,
+            sqlite_out=args.sqlite_out,
+            grid=grid,
+            regime=args.regime,
+            gold_floor_override=args.gold_floor,
+        )
+        print(json.dumps(receipt, indent=indent))
+        return 0
+
     med = extract_medallion_sqlite(Path(args.docs_dir), Path(args.sqlite_out), grid)
     sim = simulate_recurring_growth([8.0, 18.0, 32.0], arpu_usd=49.0, monthly_churn=0.055, grid=grid)
-    print(json.dumps({"medallion": med, "simulation": sim}, indent=2))
+    print(json.dumps({"medallion": med, "simulation": sim}, indent=indent))
     return 0
 
 

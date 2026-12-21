@@ -1,23 +1,28 @@
-# medallion-org-brain-kit (MIT Open-Core Org Brain Medallion & MCP Kit)
+# medallion-org-brain-kit (MIT Open-Core Org Brain Medallion & Computer-Use Promotion Kit)
 
-> Pure-stdlib Python 3.10+ Bronze -> Silver -> Gold SQLite FTS5 Org Brain Knowledge Medallion with automatic secret/PII scrubbing, explicit epistemic provenance labels, a seeded correlated-risk Monte Carlo growth simulator, and a Remote OAuth 2.1 MCP plugin bundle.
+> Pure-stdlib Python 3.10+ Bronze -> Silver -> Gold SQLite FTS5 Org Brain Knowledge Medallion with Computer-Use 0-100 analog screen-episode promotion (70.0 default Gold usable floor, sub-70 Silver manifold retention), RFC 8785 JCS SHA-256 receipts, OS-14 secret/PII scrubbing, seeded Monte Carlo simulation, and a Remote OAuth 2.1 MCP plugin bundle.
 
 ## Key Artifacts
-- [README.md](README.md): Overview, capabilities, quickstart, and Analog Org Brain ecosystem integration.
+- [README.md](README.md): Overview, Bronze->Silver->Gold Computer-Use promotion pipeline, quickstart, and Analog Org Brain ecosystem links.
 - [SKILL.md](SKILL.md): Root agent skill specification, declarative grid overview, and Python/CLI usage.
-- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Clean-room originality notice and prior-art citations.
-- [config/medallion_sim_grid.json](config/medallion_sim_grid.json): Declarative atom keyword taxonomy and Monte Carlo simulation parameters.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Clean-room originality notice and prior-art citations (Medallion, BM25/SQLite FTS5, RFC 8785 JCS, Monte Carlo, OAuth 2.1).
+- [config/medallion_sim_grid.json](config/medallion_sim_grid.json): Declarative atom keyword taxonomy, Computer-Use promotion regimes, JCS limits, and simulation parameters.
+- [org_brain_kit/computer_use_medallion.py](org_brain_kit/computer_use_medallion.py): Grid-governed Bronze->Silver->Gold 0-100 analog promotion pipeline and SQLite FTS5 writer.
+- [org_brain_kit/jcs.py](org_brain_kit/jcs.py): Pure-stdlib RFC 8785 JCS canonicalizer and SHA-256 verifier.
 - [org_brain_kit/medallion.py](org_brain_kit/medallion.py): Core secret scrubber, SQLite FTS5 extractor, and seeded growth simulator.
 - [plugins/teleion-org-brain/README.md](plugins/teleion-org-brain/README.md): Remote OAuth 2.1 MCP plugin manifest and zero-dependency endpoint verifier.
-- [tests/test_org_brain_kit.py](tests/test_org_brain_kit.py): Deterministic unit, FTS5, and conformance test suite.
 - [LICENSE](LICENSE): MIT License.
 
 ## Quickstart
+- Promote Computer-Use episodes: `python3 -m org_brain_kit.cli --promote-episodes-json episodes.json --sqlite-out /tmp/cu.sqlite > receipt.json`
+- Verify RFC 8785 JCS receipt: `python3 -m org_brain_kit.cli --verify-receipt receipt.json`
 - Distill demo docs & run seeded simulation: `python3 -m org_brain_kit.cli --docs-dir examples/demo_docs --sqlite-out /tmp/medallion_demo.sqlite`
 - Run test suite: `python3 -m unittest discover -s tests -v`
 
-## Companion Platform & Open-Core Ecosystem
-- [Teleion Labs Analog Org Brain](https://teleionlabs.com/): Managed multi-agent edge context vaults, continuous `0-100` Confidence & Contention scoring, and OAuth 2.1 MCP memory.
-- [Org Brain Readiness & Contention Grader](https://app.teleionlabs.com/grader): Interactive diagnostic for organizational context contention, signal freshness, and workspace readiness.
-- [Plans & Value-Metric Packaging](https://app.teleionlabs.com/pricing): Free Sandbox, Pro, Team, and Multi-Client Agency vaults scaled by Weighted Context Signals.
-- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Pure-stdlib Org Brain workspace generator across 7 composable presets and `0-100` analog epistemic calibration.
+## Companion Free Platform & Open-Core Ecosystem
+- [Teleion Labs Analog Org Brain](https://teleionlabs.com/): Free multi-agent edge context vaults, continuous `0-100` Confidence & Contention scoring, and OAuth 2.1 MCP memory.
+- [Free Computer-Use Org Brain Overview](https://teleionlabs.com/computer-use): Set-of-Mark pre-click `70%` co-pilot and tamper-evident execution tapes.
+- [Free Zero-Login 0-100 Analog Contradiction Grader](https://teleionlabs.com/grader): Browser diagnostic for organizational context contention, signal freshness, and workspace readiness.
+- [Pre-Click Confidence Co-Pilot Playground](https://amarel-taylor-scott.github.io/playgrounds/pre-click-confidence-copilot/): Interactive zero-upload Set-of-Mark `70%` pre-click confidence and DOM quarantine studio.
+- [Free One-Click Remote MCP Org Brain](https://app.teleionlabs.com/start): Instant free remote MCP Org Brain setup.
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): Pure-stdlib Org Brain workspace generator across composable presets and `0-100` analog epistemic calibration.
