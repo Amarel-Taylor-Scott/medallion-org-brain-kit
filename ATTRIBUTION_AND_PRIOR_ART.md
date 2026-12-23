@@ -10,8 +10,8 @@ Where data-refinement patterns, full-text indexing primitives, canonical JSON se
 | JSON Canonicalization Scheme (JCS) | A. Rundgren, B. Jordan, S. Erdtman (2020) | IETF RFC 8785 (*JSON Canonicalization Scheme (JCS)*) | Pure-stdlib UTF-16 code-unit key sorting, ECMAScript number formatting, and SHA-256 receipt verification in `org_brain_kit/jcs.py`. |
 | BM25 Full-Text Search & Embedded SQL | S. Robertson & H. Zaragoza (2009); D. R. Hipp | *Foundations and Trends in IR*; SQLite FTS5 | Accessed strictly through Python's bundled `sqlite3` module without vendoring SQLite C source. |
 | Monte Carlo Simulation with Triangular Risk Regimes | N. Metropolis & S. Ulam (1949); D. Vose (2008) | *The Monte Carlo Method* (JASA); *Risk Analysis: A Quantitative Guide* | Seeded deterministic `random.Random` loop applying a correlated trial-level triangular execution multiplier across monthly cohorts. |
-| OAuth 2.1 & Protected Resource Metadata Discovery | IETF OAuth Working Group & MCP Specification | IETF RFC 8414; IETF RFC 9728; MCP Streamable HTTP transport | Referenced declaratively in `plugins/teleion-org-brain/.mcp.json` and checked via stdlib `urllib.request` in `verify_teleion_grokbot.py`. |
-| Epistemic Provenance Separation | Teleion Labs Analog Org Brain engineering hygiene | `measured_verified` vs `modeled_or_draft` / `modeled_simulation` | Mechanically labels extracted atoms and Monte Carlo quantiles so modeled projections are never conflated with measured empirical telemetry. |
+| OAuth 2.1 & Protected Resource Metadata Discovery | IETF OAuth Working Group & MCP Specification | IETF RFC 8414; IETF RFC 9728; MCP Streamable HTTP transport | Referenced declaratively in `plugins/teleion-org-brain/mcp.json` and checked via stdlib `urllib.request` in `verify_teleion_grokbot.py`. |
+| Epistemic Provenance Separation | Teleion Labs engineering practice | `measured_verified` vs `modeled_or_draft` / `modeled_simulation` | Mechanically labels extracted atoms and Monte Carlo quantiles so modeled projections are never conflated with measured empirical telemetry. |
 
 ## Anti-Plagiarism & Clean-Room Policy
 

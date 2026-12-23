@@ -21,7 +21,7 @@ keywords = [
 [project.urls]
 Repository = "https://github.com/Amarel-Taylor-Scott/medallion-org-brain-kit"
 Issues = "https://github.com/Amarel-Taylor-Scott/medallion-org-brain-kit/issues"
-Documentation = "https://teleionlabs.com/computer-use"
+Documentation = "https://github.com/Amarel-Taylor-Scott/medallion-org-brain-kit#readme"
 
 [project.scripts]
 medallion-org-brain = "org_brain_kit.cli:main"

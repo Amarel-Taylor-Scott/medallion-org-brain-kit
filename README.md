@@ -11,7 +11,7 @@ Pure-stdlib Python 3.10+ reference implementation of a **Bronze -> Silver -> Gol
 - **Bronze -> Silver Markdown Knowledge Distillation (`medallion.py`):** Ingests markdown notes, prompt playbooks, and engineering postmortems into scrubbed, typed Knowledge Atoms queryable via SQLite FTS5.
 - **Epistemic Provenance Separation:** Tags extracted atoms explicitly as `measured_verified` vs `modeled_or_draft` and labels simulation outputs as `modeled_simulation`.
 - **Correlated-Risk Monte Carlo Simulator:** Computes reproducible P10 / P50 / P90 recurring revenue bands driven by declarative JSON parameters (`config/medallion_sim_grid.json`).
-- **Remote OAuth 2.1 MCP Plugin Bundle:** Includes drop-in MCP discovery manifests and a zero-dependency endpoint verifier under [plugins/teleion-org-brain/README.md](plugins/teleion-org-brain/README.md).
+- **Plugin for a Teleion Org Brain:** connects an assistant, and checks the address from your own machine. See [plugins/teleion-org-brain/README.md](plugins/teleion-org-brain/README.md).
 
 ## Quickstart
 
@@ -68,16 +68,17 @@ Screen Episodes & Docs -> OS-14 Secret Firewall -> Bronze (Immutable) -> Silver 
 - [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Clean-room originality notice and prior-art citations.
 - [llms.txt](llms.txt): Machine-readable discovery index for agents and crawlers.
 - [config/medallion_sim_grid.json](config/medallion_sim_grid.json): Declarative atom classification keywords, Computer-Use promotion regimes, and Monte Carlo simulation parameters.
-- [plugins/teleion-org-brain/README.md](plugins/teleion-org-brain/README.md): Remote OAuth 2.1 MCP plugin config and live endpoint verifier.
+- [plugins/teleion-org-brain/README.md](plugins/teleion-org-brain/README.md): The plugin that connects an assistant to a Teleion Org Brain, with a small check of the address.
 
-## Companion Free Analog Org Brain Ecosystem
+## Teleion Org Brain
 
-- **Teleion Labs Analog Org Brain Platform:** [teleionlabs.com](https://teleionlabs.com/) - free edge context vaults, continuous `0-100` Confidence & Contention scoring, and multi-agent MCP memory.
-- **Free Computer-Use Org Brain Overview:** [teleionlabs.com/computer-use](https://teleionlabs.com/computer-use) - Set-of-Mark pre-click `70%` co-pilot and tamper-evident action tapes.
-- **Free Zero-Login 0-100 Analog Contradiction Grader:** [teleionlabs.com/grader](https://teleionlabs.com/grader) - evaluate organizational memory contention, signal freshness, and workspace readiness.
-- **Interactive Pre-Click Confidence Co-Pilot Playground:** [amarel-taylor-scott.github.io/playgrounds/pre-click-confidence-copilot](https://amarel-taylor-scott.github.io/playgrounds/pre-click-confidence-copilot/) - browser-native Set-of-Mark pre-click `70%` analog confidence & DOM quarantine studio.
-- **Free One-Click Remote MCP Org Brain:** [app.teleionlabs.com/start](https://app.teleionlabs.com/start) - instant free remote MCP Org Brain setup.
-- **Open-Core Org Brain Generator:** [github.com/Amarel-Taylor-Scott/org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator) - pure-stdlib workspace generator across composable presets and `0-100` analog epistemic scoring.
+Your Org Brain is a combined graph and vector database that supercharges your bots and agents. More value, faster answers, smarter responses, from the first day.
+
+[Start](https://teleionlabs.com/brain) | [Connect an assistant](https://teleionlabs.com/integrate) | [Price](https://teleionlabs.com/pricing): $49 a month, customer support, 30-day refund, no questions asked.
+
+This repository is separate from it: open source under the MIT License, and it runs on your own machine.
+
+Also open source: [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator) and a [browser playground](https://amarel-taylor-scott.github.io/playgrounds/pre-click-confidence-copilot/) for checking a click before it is made.
 
 ## License
 

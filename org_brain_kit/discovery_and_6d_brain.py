@@ -440,7 +440,7 @@ def run_synthetic_org_benchmark(grid: dict[str, Any] | None = None) -> dict[str,
             for q_fact in questions:
                 total_q += 1
                 if not prof["uses_docs"]:
-                    # Generic LLM with no persistent org memory cannot know private invoices/techs
+                    # Generic LLM with no lasting memory of the organization cannot know private invoices/techs
                     pred_val = "UNSUPPORTED_HALLUCINATED_GUESS"
                     pred_prob = 1.0 / (1.0 + 1.0)
                     repeated_retrievals += 1

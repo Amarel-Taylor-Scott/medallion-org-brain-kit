@@ -46,7 +46,7 @@ assert verify_promotion_receipt(receipt) is True
 
 ## Companion Remote OAuth 2.1 MCP Plugin
 
-See `plugins/teleion-org-brain/` for `.mcp.json`, `plugin.json`, `skills/teleion-org-brain/SKILL.md`, and `verify_teleion_grokbot.py`.
+See `plugins/teleion-org-brain/` for `mcp.json`, `plugin.json`, `skills/org-brain/SKILL.md`, and `verify_teleion_grokbot.py`.
 
 ## Conformance Verification
 
